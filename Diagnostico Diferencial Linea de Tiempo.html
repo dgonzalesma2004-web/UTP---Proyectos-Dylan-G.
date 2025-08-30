@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia del Diagnóstico Diferencial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3E3F29 0%, #7D8D86 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #F1F0E4;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(62, 63, 41, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #3E3F29;
+        }
+
+        .header h1 {
+            color: #3E3F29;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #7D8D86;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3E3F29, #7D8D86);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: #F1F0E4;
+            border-radius: 15px;
+            padding: 25px;
+            width: 45%;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(62, 63, 41, 0.15);
+            border-left: 5px solid #7D8D86;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(62, 63, 41, 0.2);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            border-left: none;
+            border-right: 5px solid #BCA88D;
+        }
+
+        .timeline-date {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(45deg, #3E3F29, #7D8D86);
+            color: #F1F0E4;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(62, 63, 41, 0.3);
+            z-index: 10;
+        }
+
+        .representative-name {
+            color: #3E3F29;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .representative-name::before {
+            content: '👨‍⚕️';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .period {
+            color: #BCA88D;
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            background: rgba(188, 168, 141, 0.2);
+            padding: 5px 10px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .contributions {
+            color: #3E3F29;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .contribution-item {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .contribution-item::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #7D8D86;
+            font-weight: bold;
+        }
+
+        .impact {
+            background: linear-gradient(135deg, #7D8D86 0%, #BCA88D 100%);
+            color: #F1F0E4;
+            padding: 12px;
+            border-radius: 10px;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.8s; }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 50px);
+                margin-left: 50px;
+            }
+            
+            .timeline-date {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #3E3F29 0%, #7D8D86 100%);
+            color: #F1F0E4;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .conclusion h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .author-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            float: left;
+            margin-right: 15px;
+            margin-bottom: 10px;
+            border: 3px solid #BCA88D;
+            object-fit: cover;
+        }
+
+        .side-image {
+            width: 120px;
+            height: 100px;
+            border-radius: 10px;
+            float: right;
+            margin-left: 15px;
+            margin-bottom: 10px;
+            border: 2px solid #7D8D86;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .side-image:hover {
+            transform: scale(1.1);
+        }
+
+        .animated-image {
+            width: 120px;
+            height: 100px;
+            border-radius: 10px;
+            float: right;
+            margin-left: 15px;
+            margin-bottom: 10px;
+            border: 2px solid #7D8D86;
+            object-fit: cover;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .impact-chart {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #F1F0E4, rgba(188, 168, 141, 0.2));
+            border-radius: 10px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to top, #3E3F29, #7D8D86);
+            border-radius: 5px 5px 0 0;
+            transition: height 2s ease-in-out;
+            animation: growBar 3s ease-in-out;
+        }
+
+        @keyframes growBar {
+            0% { height: 0%; }
+            100% { height: var(--bar-height); }
+        }
+
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            color: #3E3F29;
+            font-weight: bold;
+        }
+
+        .evolution-timeline {
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(90deg, #3E3F29, #7D8D86, #BCA88D);
+            border-radius: 30px;
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: #F1F0E4;
+            border: 3px solid #3E3F29;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: moveDot 4s ease-in-out infinite;
+        }
+
+        @keyframes moveDot {
+            0% { left: 5%; }
+            50% { left: 50%; }
+            100% { left: 95%; }
+        }
+
+        .interactive-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(125, 141, 134, 0.1);
+            border-radius: 10px;
+        }
+
+        .stat-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #3E3F29, #7D8D86);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F1F0E4;
+            font-weight: bold;
+            font-size: 0.9em;
+            animation: rotateStats 3s ease-in-out infinite;
+        }
+
+        @keyframes rotateStats {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .references {
+            background: #F1F0E4;
+            border: 2px solid #BCA88D;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .references h3 {
+            color: #3E3F29;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #7D8D86;
+            padding-bottom: 10px;
+        }
+
+        .reference-item {
+            background: rgba(125, 141, 134, 0.1);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #7D8D86;
+            line-height: 1.6;
+            color: #3E3F29;
+        }
+
+        .reference-item a {
+            color: #7D8D86;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .reference-item a:hover {
+            color: #3E3F29;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Historia del Diagnóstico Diferencial</h1>
+            <p>Historia del Diagnóstico Diferencial, Máximos representantes del Diagnóstico Diferencial y Aportes de cada representante.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">460-370 a.C.</div>
+                <div class="timeline-content">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Hippocrates.jpg/256px-Hippocrates.jpg" alt="Hipócrates" class="author-photo">
+                    <h3 class="representative-name">Hipócrates de Cos</h3>
+                    <div class="period">Padre de la Medicina</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Estableció los fundamentos del razonamiento médico sistemático</div>
+                        <div class="contribution-item">Creó el concepto de observación clínica detallada</div>
+                        <div class="contribution-item">Desarrolló la teoría de los cuatro humores como base diagnóstica</div>
+                        <div class="contribution-item">Introdujo el método de eliminación de causas</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Sentó las bases del pensamiento diagnóstico racional, alejando la medicina de las supersticiones.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">129-216 d.C.</div>
+                <div class="timeline-content">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.aF89Fn5kwxBXrOjS_F0a9AHaH1?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Galeno" class="author-photo">
+                    <h3 class="representative-name">Galeno de Pérgamo</h3>
+                    <div class="period">Sistematizador del Conocimiento Médico</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Desarrolló un sistema de diagnóstico basado en síntomas y signos</div>
+                        <div class="contribution-item">Creó el concepto de "diagnosis" (distinguir entre enfermedades)</div>
+                        <div class="contribution-item">Estableció protocolos de examen físico sistemático</div>
+                        <div class="contribution-item">Introdujo la importancia del pronóstico en el diagnóstico</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Sus métodos diagnósticos dominaron la medicina durante más de 1000 años.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XVIII-XIX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Giovanni Battista Morgagni</h3>
+                    <div class="period">Fundador de la Anatomía Patológica</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Fundación de la anatomía patológica; fundamentó la correlación entre síntomas y lesiones anatómicas</div>
+                        <div class="contribution-item">Estableció la base científica del diagnóstico diferencial</div>
+                        <div class="contribution-item">Creó el concepto de "sede y causa de las enfermedades"</div>
+                        <div class="contribution-item">Desarrolló la metodología de comparación de casos similares</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Revolucionó el diagnóstico al basarlo en evidencia anatómica objetiva.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XIX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Xavier Bichat</h3>
+                    <div class="period">Pioneer de la Histología</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Estableció la diferenciación de tejidos y órganos para el diagnóstico anatómico</div>
+                        <div class="contribution-item">Desarrolló la clasificación sistemática de tejidos</div>
+                        <div class="contribution-item">Introdujo el concepto de patología tisular</div>
+                        <div class="contribution-item">Creó métodos de análisis microscópico diferencial</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Estableció las bases histológicas del diagnóstico diferencial moderno.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XIX</div>
+                <div class="timeline-content">
+                    <img src="https://th.bing.com/th/id/R.c2fe1261acf753d518f2317cfcceb96f?rik=oFFkUEONmWO2vA&pid=ImgRaw&r=0" alt="René Laënnec" class="author-photo">
+                    <h3 class="representative-name">René Laënnec</h3>
+                    <div class="period">Innovador del Diagnóstico Físico</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Inventó el estetoscopio; perfeccionó métodos clínicos para el diagnóstico diferencial pulmonar y cardíaco</div>
+                        <div class="contribution-item">Desarrolló la semiología respiratoria y cardíaca</div>
+                        <div class="contribution-item">Creó un sistema de clasificación de ruidos patológicos</div>
+                        <div class="contribution-item">Estableció criterios objetivos para diferenciar enfermedades torácicas</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Transformó el diagnóstico clínico de subjetivo a objetivo y reproducible.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Finales Siglo XIX-XX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Claude Bernard</h3>
+                    <div class="period">Padre de la Medicina Experimental</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Desarrolló del método científico experimental aplicado a la medicina y diagnóstico</div>
+                        <div class="contribution-item">Estableció principios de investigación médica sistemática</div>
+                        <div class="contribution-item">Introdujo el concepto de medio interno</div>
+                        <div class="contribution-item">Creó metodología para pruebas diagnósticas controladas</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Proporcionó las bases científicas experimentales para el diagnóstico diferencial.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XIX-XX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Louis Pasteur y Robert Koch</h3>
+                    <div class="period">Pioneros de la Microbiología</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Aportaron a la microbiología y etiología de enfermedades, mejorando el diagnóstico diferencial infeccioso</div>
+                        <div class="contribution-item">Desarrollaron postulados para identificación de patógenos</div>
+                        <div class="contribution-item">Establecieron métodos de cultivo y tinción diferencial</div>
+                        <div class="contribution-item">Crearon bases para diagnóstico microbiológico específico</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Revolucionaron el diagnóstico diferencial de enfermedades infecciosas.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Finales del Siglo XIX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Francis Galton</h3>
+                    <div class="period">Padre de la Psicología Diferencial</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Padre de la psicología diferencial; introdujo la medición de diferencias individuales aplicadas al diagnóstico</div>
+                        <div class="contribution-item">Desarrolló métodos estadísticos para análisis de diferencias</div>
+                        <div class="contribution-item">Creó técnicas de medición psicométrica</div>
+                        <div class="contribution-item">Estableció fundamentos de la evaluación psicológica diferencial</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Introdujo la metodología científica en el diagnóstico psicológico diferencial.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">William Stern</h3>
+                    <div class="period">Teórico de la Psicología Diferencial</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Acuñó el término "psicología diferencial"; desarrolló el concepto y medición de diferencias de inteligencia</div>
+                        <div class="contribution-item">Creó el concepto de Cociente Intelectual (CI)</div>
+                        <div class="contribution-item">Desarrolló métodos de evaluación psicológica individual</div>
+                        <div class="contribution-item">Estableció principios de diagnóstico diferencial cognitivo</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Sentó las bases científicas para el diagnóstico diferencial en psicología.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XX</div>
+                <div class="timeline-content">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.5LINIvFImjIantQCVHNFjQAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Alfred Binet" class="author-photo">
+                    <h3 class="representative-name">Alfred Binet</h3>
+                    <div class="period">Creador de Tests Psicológicos</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Creó el test de inteligencia; fundamental para la evaluación y diagnóstico diferencial en psicología</div>
+                        <div class="contribution-item">Desarrolló escalas de medición de capacidades cognitivas</div>
+                        <div class="contribution-item">Estableció normas para evaluación psicológica estandarizada</div>
+                        <div class="contribution-item">Creó metodología para diagnóstico diferencial de capacidades mentales</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Revolucionó el diagnóstico diferencial psicológico mediante herramientas estandarizadas.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">James McKeen Cattell</h3>
+                    <div class="period">Pioneer de la Psicometría</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Pionero en pruebas psicométricas para diagnosticar diferencias mentales y de personalidad</div>
+                        <div class="contribution-item">Desarrolló el concepto de "test mental"</div>
+                        <div class="contribution-item">Creó metodologías de evaluación psicológica cuantitativa</div>
+                        <div class="contribution-item">Estableció principios de medición diferencial en psicología</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Fundamentó la psicometría moderna y el diagnóstico diferencial psicológico.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Siglo XX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Hans Eysenck</h3>
+                    <div class="period">Teórico de la Personalidad</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Contribuyó con teorías y pruebas para diferenciar trastornos mentales y rasgos de personalidad</div>
+                        <div class="contribution-item">Desarrolló modelos dimensionales de personalidad</div>
+                        <div class="contribution-item">Creó instrumentos de evaluación psicológica factorial</div>
+                        <div class="contribution-item">Estableció métodos estadísticos para diagnóstico diferencial</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Transformó el diagnóstico diferencial psicológico mediante modelos científicos rigurosos.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Mediados siglo XX</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Publicación DSM (APA)</h3>
+                    <div class="period">Sistematización Diagnóstica</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Manual que sistematizó criterios para diagnóstico diferencial en salud mental</div>
+                        <div class="contribution-item">Estableció criterios estandarizados multiaxiales</div>
+                        <div class="contribution-item">Creó sistemas de clasificación diagnóstica universales</div>
+                        <div class="contribution-item">Desarrolló metodología de diagnóstico diferencial estructurado</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Unificó globalmente los criterios de diagnóstico diferencial en salud mental.
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">Presente</div>
+                <div class="timeline-content">
+                    <h3 class="representative-name">Medicina y Psicología Actual</h3>
+                    <div class="period">Era de la Medicina Basada en Evidencia</div>
+                    <div class="contributions">
+                        <div class="contribution-item">Uso de métodos clínicos, pruebas de laboratorio, imagenología y algoritmos de razonamiento para diagnóstico</div>
+                        <div class="contribution-item">Integración de inteligencia artificial en diagnóstico</div>
+                        <div class="contribution-item">Desarrollo de biomarcadores específicos</div>
+                        <div class="contribution-item">Medicina personalizada y diagnóstico genético</div>
+                    </div>
+                    <div class="impact">
+                        <strong>Impacto:</strong> Revolución tecnológica que permite diagnósticos más precisos, rápidos y personalizados.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="conclusion">
+            <h3>Legado Contemporáneo</h3>
+            <p>El diagnóstico diferencial moderno integra la sabiduría clínica tradicional con tecnología avanzada, estadísticas médicas y sistemas de inteligencia artificial. Cada representante histórico contribuyó a construir el edificio del conocimiento médico que permite a los profesionales de hoy realizar diagnósticos más precisos y oportunos, salvando millones de vidas en el proceso.</p>
+        </div>
+
+        <div class="references">
+            <h3>📚 Referencias Bibliográficas</h3>
+            <div class="reference-item">
+                Universidad Tecnológica del Perú. (2025). Historia del diagnóstico psicológico [Archivo PDF]. UTP+class. 
+                <a href="https://n9.cl/5g7c4u" target="_blank">https://n9.cl/5g7c4u</a>
+            </div>
+            <div class="reference-item">
+                Arriba Salud. (2017). Diagnóstico diferencial: Definición, historia, métodos específicos, ayuda de la inteligencia artificial y usos fuera de la medicina. Arriba Salud. 
+                <a href="https://arribasalud.com/diagnostico-diferencial/" target="_blank">https://arribasalud.com/diagnostico-diferencial/</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
